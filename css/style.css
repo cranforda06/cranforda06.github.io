@@ -21,6 +21,8 @@
   --link: #a4553f;         /* deeper terra cotta, 4.8:1 on beige */
   --rule: #e6dccf;
   --olive-wash: #e9eadb;
+  --before: #8f3b2b;       /* dark terra cotta, walkthrough "Before" label */
+  --after: #56613a;        /* dark olive, walkthrough "After" label */
 
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -457,28 +459,118 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .prose li + li { margin-top: 0.5rem; }
 .prose li::marker { color: var(--olive); }
 
-/* Screenshots on project pages */
-.shot { margin: 0; }
-.shot + .shot { margin-top: 2rem; }
-.shot a { display: block; cursor: zoom-in; }
-.shot img {
+/* ---------- Walkthrough (project pages) ----------
+   Rows of text + screenshot. Markup:
+   <div class="walkthrough">
+     <div class="walk-step">
+       <div class="walk-text">
+         <p class="walk-tag">Step 01</p>   (or class="walk-tag walk-tag--before" / "--after")
+         <h3>Title</h3>
+         <p>Description</p>
+       </div>
+       <a class="walk-card" href="full.png">
+         <img src="full.png" width=".." height=".." alt="..">
+         <span class="walk-expand" aria-hidden="true">(icon)</span>
+       </a>
+     </div>
+     <p class="walk-note">Note</p>
+   </div>
+*/
+
+.walkthrough {
+  border-top: 1px solid var(--rule);
+}
+
+.walk-step {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0;
+}
+.walk-step + .walk-step { border-top: 1px solid var(--rule); }
+
+.walk-text h3 {
+  margin-top: 0.75rem;
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.walk-text p:not(.walk-tag) {
+  margin: 0.625rem 0 0;
+  color: var(--muted);
+}
+
+.walk-tag {
+  margin: 0;
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acorn);
+}
+.walk-tag--before,
+.walk-tag--after {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  color: #fff;
+}
+.walk-tag--before { background: var(--before); }
+.walk-tag--after { background: var(--after); }
+
+.walk-card {
+  position: relative;
+  display: block;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  padding-top: 3rem;               /* room for the expand icon */
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  cursor: zoom-in;
+  transition: border-color 0.15s;
+}
+.walk-card:hover,
+.walk-card:focus-visible { border-color: var(--acorn); }
+.walk-card img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.walk-expand {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 6px;
+  color: var(--acorn);
 }
-.shot a:hover img,
-.shot a:focus-visible img { border-color: var(--acorn); }
-.shot-note {
-  margin: 1.5rem 0 0;
+.walk-expand svg { width: 1rem; height: 1rem; }
+.walk-card:hover .walk-expand,
+.walk-card:focus-visible .walk-expand { border-color: var(--acorn); }
+
+.walk-note {
+  margin: 0;
+  padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
   font-size: var(--step--1);
   color: var(--muted);
 }
-.shot figcaption {
-  margin-top: 0.5rem;
-  font-size: var(--step--1);
-  color: var(--muted);
+
+@media (min-width: 760px) {
+  .walk-step {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 0;
+  }
+  .walk-text {
+    padding-right: 2rem;
+    margin-right: 2rem;
+    border-right: 1px solid var(--rule);
+  }
 }
 
 /* the hidden attribute must win over .section's display: grid */

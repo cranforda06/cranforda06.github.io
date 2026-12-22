@@ -31,55 +31,75 @@
 
     <div class="project-intro">
       <h1>DocClean</h1>
-      <p class="lede">This page isn’t finished yet. Check back soon.</p>
-    </div>
-
-    <!-- Draft content for this page. To publish it: delete the notice above,
-         then delete the <template> and </template> lines. -->
-    <template>
-    <div class="project-intro">
-      <h1>DocClean</h1>
-      <p class="lede">A web app that turns monthly distributor reports into Maryland motor fuel tax filings, with a person checking every number before anything is filed.</p>
+      <p class="lede">A web app that turns monthly distributor reports into Maryland motor fuel tax forms.</p>
       <dl class="facts">
-        <div><dt>Where</dt><dd>B&amp;A Metal Graphics</dd></div>
-        <div><dt>My role</dt><dd>Co-builder, with a colleague</dd></div>
+        <div><dt>Where</dt><dd>Standard Petroleum Logistics</dd></div>
         <div><dt>Built with</dt><dd>Claude Code</dd></div>
-        <div><dt>Result</dt><dd>Several days of prep down to under two hours</dd></div>
+        <div><dt>Result</dt><dd>Several days of work down to under two hours</dd></div>
       </dl>
     </div>
 
     <section class="section" aria-labelledby="problem-title">
       <h2 id="problem-title">The problem</h2>
       <div class="section-body prose">
-        <p>Every month, the company has to file Maryland Motor Fuel Tax returns on forms 768 and 769. The numbers come from reports sent by distributors, and turning those reports into finished filings was done by hand. It took several days each month.</p>
-        <p>Speed wasn't the only concern. These are tax filings, so any shortcut had to be at least as accurate as doing it by hand.</p>
+        <p>Every month, distributor reports came in a format that didn't match Maryland's motor fuel tax forms. Getting them into the right format took several days, so the team needed an easier way to do it.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="did-title">
       <h2 id="did-title">What I did</h2>
       <div class="section-body prose">
-        <ul>
-          <li>Gathered requirements with my colleague: what the distributor reports contain, what each form needs, and where the manual process slowed down.</li>
-          <li>Built DocClean with Claude Code to read the monthly reports and produce the 768 and 769 filings.</li>
-          <li>Designed a human review step. Before anything is filed, a person checks DocClean's output against the original source reports.</li>
-        </ul>
-        <!-- Add more detail here: how the app works, a screenshot, problems you ran into and how you solved them. -->
+        <p>I worked with the people who file the forms to figure out what they needed. The original idea was an AI agent, but the reports have real business data in them, and we didn't want the app sending that to an outside AI service every month. So I changed the plan and built it on set rules instead. The app itself doesn't use AI.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="built-title">
+      <h2 id="built-title">What I built</h2>
+      <div class="section-body prose">
+        <p>A web app where you upload a report and get back a completed Form 768 (receipts) or Form 769 (disbursements). It flags anything that doesn't match between the report and the form, so a person can check it before filing. I used Claude Code to help build it.</p>
+      </div>
+    </section>
+
+    <!-- Screenshots. Each image links to the full-size file. -->
+    <section class="section" aria-labelledby="screens-title">
+      <h2 id="screens-title">Screenshots</h2>
+      <div class="section-body">
+        <figure class="shot">
+          <a href="../images/docclean/report.png"><img src="../images/docclean/report.png" width="1825" height="906" loading="lazy" alt="A distributor's Multiple Schedule of Fuel Disbursements report for November 2026, listing deliveries by carrier, destination and customer, with subtotals for each customer and a 21,000.50-gallon total for Schedule 5."></a>
+          <figcaption>Before: the monthly report, in a layout the state form doesn’t use.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../images/docclean/upload.png"><img src="../images/docclean/upload.png" width="1533" height="751" loading="lazy" alt="The Maryland Motor Fuel Tax Form Generator upload screen, with a disbursements report PDF selected and a Parse Report button."></a>
+          <figcaption>Upload the report.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../images/docclean/mismatch.png"><img src="../images/docclean/mismatch.png" width="2493" height="1588" loading="lazy" alt="The review screen showing three groups of transactions. One group is flagged Mismatch because its extracted total of 23,010.50 doesn’t match the report’s 22,830.50, and its rows are open for editing."></a>
+          <figcaption>The app checks its totals against the report and flags anything that doesn’t match.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="../images/docclean/form.png"><img src="../images/docclean/form.png" width="1870" height="1445" loading="lazy" alt="A completed Maryland Form 769 Schedule of Disbursements with company details, four delivery rows and a total of 21,000.50 billed gallons."></a>
+          <figcaption>After: the same data on Maryland’s Form 769, filled in and totaled.</figcaption>
+        </figure>
+        <p class="shot-note">Screenshots use made-up data.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="result-title">
       <h2 id="result-title">The result</h2>
       <div class="section-body prose">
-        <p>Monthly filing prep went from several days to under two hours. The review step keeps a person responsible for every number that goes to the state.</p>
+        <p>What took several days now takes under two hours.</p>
       </div>
     </section>
 
-    <nav class="next-project" aria-label="Next project">
-      <p>Next project</p>
-      <a href="diet-tracker.html">Image-based diet tracker</a>
-    </nav>
-    </template>
+    <!-- Quote: hidden until ready. To show it, fill in the quote and who
+         said it, then remove the word "hidden" from the <section> tag. -->
+    <section class="section" aria-label="What people said" hidden>
+      <figure class="quote section-body">
+        <blockquote><p>QUOTE</p></blockquote>
+        <figcaption>NAME, ROLE</figcaption>
+      </figure>
+    </section>
+
   </main>
 
   <footer class="site-footer">

@@ -20,7 +20,8 @@
   --surface: #eceeee;      /* image cards */
   --panel: #e3e6e6;        /* summary box, footer */
   --ink: #1f2123;          /* charcoal body text, 10.7:1 on paper */
-  --muted: var(--iron);    /* secondary text, 4.9:1 on paper */
+  --muted: #494c50;        /* a shade darker than Weathered Iron so secondary
+                              text stays readable over the grain (5.2:1) */
   --link: var(--forest);   /* 6.5:1 on paper */
   --rule: var(--smoke);
   --before: var(--iron);   /* walkthrough "Before" label */
@@ -50,7 +51,10 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* soft light from above: the top of the page is a little brighter */
+  background:
+    radial-gradient(130% 900px at 50% 0%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 75%) no-repeat,
+    var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--step-0);
@@ -64,6 +68,18 @@ body {
 }
 
 body > main { flex: 1 0 auto; }
+
+/* fine grain over the background, like concrete; sits behind all content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
 
 h1, h2, h3 {
   margin: 0;
@@ -284,8 +300,9 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 /* while the terminal "types", lines not reached yet keep their space */
 .t-wait { visibility: hidden; }
 
-/* Home page animations (js/home.js). Only apply when the script has
-   added .animate to <html>, so the page reads fine without JavaScript. */
+/* Animations (js/home.js, js/reveal.js). Only apply when a script has
+   added .animate to <html>, so pages read fine without JavaScript.
+   Add class="reveal" to any element to fade it up as it scrolls into view. */
 .caret {
   display: inline-block;
   width: 0.08em;
@@ -307,8 +324,6 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .animate .hero.typed .hero-after { opacity: 1; transform: none; }
 .animate .hero.typed .hero-links { transition-delay: 0.15s; }
 .animate .reveal.is-visible { opacity: 1; transform: none; }
-.animate .section-body .reveal.is-visible:nth-child(2) { transition-delay: 0.1s; }
-.animate .section-body .reveal.is-visible:nth-child(3) { transition-delay: 0.2s; }
 
 /* ---------- Page intro (inner pages) ---------- */
 
@@ -321,6 +336,28 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   font-size: var(--step-3);
   letter-spacing: -0.025em;
 }
+
+/* Large display title (projects page) with a forest green bar beneath it */
+.page-title--grand {
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.page-title--grand::after {
+  content: "";
+  display: block;
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: 6px;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--forest);
+  border-radius: 3px;
+}
+.intro:has(.page-title--grand) {
+  padding-top: clamp(2.5rem, 8vw, 6rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.intro:has(.page-title--grand) .lede { margin-top: 1.5rem; }
 
 .intro .lede {
   margin-top: 1rem;

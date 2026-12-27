@@ -1,13 +1,12 @@
 // Home page animations:
 // 1. "Hi, I'm Alex" types out letter by letter.
 // 2. The terminal on the right then types its commands and prints the output.
-// 3. The intro line, links and About me text fade in as they come into view.
+// (Fading in the About me text on scroll is handled by reveal.js.)
 // The full text is always in the HTML, so search engines and screen readers
 // read it normally. Visitors who ask their device to reduce motion see no
 // animation.
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
 
   document.documentElement.classList.add('animate');
 
@@ -74,15 +73,4 @@
     }
   }
   run();
-
-  // --- fade in on scroll ---
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
 })();

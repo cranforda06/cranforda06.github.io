@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Alex Cranford</title>
-  <meta name="description" content="Projects by Alex Cranford, including DocClean and an image-based diet-tracking app.">
+  <meta name="description" content="Projects by Alex Cranford, including DocClean, an image-based diet-tracking app, Production Desk and EDI Formatter.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,20 +21,19 @@
         <li><a href="index.html">About</a></li>
         <li><a href="projects.html" aria-current="page">Projects</a></li>
         <li><a href="blog/index.html">Blog</a></li>
-        <li><a href="resume.html">Resume</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main" class="wrap">
     <div class="intro">
-      <h1 class="page-title">Projects</h1>
-      <p class="lede">Software and process improvement projects in business operations and healthcare IT.</p>
+      <h1 class="page-title page-title--grand" data-typewriter>Projects</h1>
+      <p class="lede reveal">Software and process improvement projects in business operations and healthcare IT.</p>
     </div>
 
-    <!-- To add a project: copy one <li> block below, then copy a page in the projects/ folder. -->
+    <!-- Projects are listed most important first. To add one: copy an <li> block below, then copy a page in the projects/ folder. -->
     <ul class="project-list">
-      <li>
+      <li class="reveal">
         <a class="project-link" href="projects/docclean.html">
           <div>
             <h2>DocClean</h2>
@@ -43,13 +42,40 @@
           <p class="project-context">Fuel logistics company</p>
         </a>
       </li>
-      <li>
+      <li class="reveal">
         <a class="project-link" href="projects/diet-tracker.html">
           <div>
             <h2>Image-based diet tracker <span class="status">In progress</span></h2>
             <p class="project-summary">A mobile app that lets patients with limited English log what they eat using pictures instead of words.</p>
           </div>
-          <p class="project-context">VCU Isosceles Lab, since August 2026</p>
+          <p class="project-context">VCU Isosceles Lab</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="project-link" href="projects/production-desk.html">
+          <div>
+            <h2>Production Desk</h2>
+            <p class="project-summary">Write-up coming soon.</p>
+          </div>
+          <p class="project-context">B&amp;A Metal Graphics</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="project-link" href="projects/edi-formatter.html">
+          <div>
+            <h2>EDI Formatter</h2>
+            <p class="project-summary">Write-up coming soon.</p>
+          </div>
+          <p class="project-context">Fuel logistics company</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="project-link" href="projects/this-website.html">
+          <div>
+            <h2>This website</h2>
+            <p class="project-summary">Hand-written HTML and CSS, hosted on GitHub Pages, with a home for projects and a blog.</p>
+          </div>
+          <p class="project-context">Personal</p>
         </a>
       </li>
     </ul>
@@ -66,5 +92,7 @@
       <p class="fine-print">© 2026 Alex Cranford</p>
     </div>
   </footer>
+  <script src="js/type-title.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </body>
 </html>

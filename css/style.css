@@ -1,28 +1,30 @@
 /* ==========================================================================
    Alex Cranford — site styles
-   Palette (Alex's): warm beige, olive green, terra cotta, acorn brown.
-   Darker shades of acorn and terra cotta are used for text so it stays
-   readable; olive and terra cotta at full strength are for fills and lines.
+   Palette: concrete greys (Pale Silver Grey, Smoke Cloud, Soft Pebble Dust,
+   River Stone, Weathered Iron Grey) with a dark forest green accent.
+   Body text is a near-black charcoal so it stays easy to read on grey.
    Type: Schibsted Grotesk everywhere; Newsreader for blog post bodies.
    ========================================================================== */
 
 :root {
-  /* the four brand colors */
-  --beige: #f8f3ec;
-  --olive: #8e9867;
-  --terracotta: #e1937d;
-  --acorn: #8d6959;
+  /* palette */
+  --pale-silver: #d0d3d4;
+  --smoke: #b0b7b9;
+  --pebble: #97999b;
+  --river-stone: #727878;
+  --iron: #53565a;
+  --forest: #2d4a35;       /* dark forest green accent */
 
-  /* derived roles */
-  --paper: var(--beige);
-  --surface: #fffbf6;
-  --ink: #3a2a22;          /* deep acorn, body text */
-  --muted: #7a5a4b;        /* darker acorn, 5.6:1 on beige */
-  --link: #a4553f;         /* deeper terra cotta, 4.8:1 on beige */
-  --rule: #e6dccf;
-  --olive-wash: #e9eadb;
-  --before: #8f3b2b;       /* dark terra cotta, walkthrough "Before" label */
-  --after: #56613a;        /* dark olive, walkthrough "After" label */
+  /* roles */
+  --paper: var(--pale-silver);
+  --surface: #eceeee;      /* image cards */
+  --panel: #e3e6e6;        /* summary box, footer */
+  --ink: #1f2123;          /* charcoal body text, 10.7:1 on paper */
+  --muted: var(--iron);    /* secondary text, 4.9:1 on paper */
+  --link: var(--forest);   /* 6.5:1 on paper */
+  --rule: var(--smoke);
+  --before: var(--iron);   /* walkthrough "Before" label */
+  --after: var(--forest);  /* walkthrough "After" label */
 
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -76,14 +78,14 @@ img { max-width: 100%; height: auto; }
 
 a {
   color: var(--link);
-  text-decoration-color: var(--terracotta);
+  text-decoration-color: var(--river-stone);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
 a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
 :focus-visible {
-  outline: 2px solid var(--acorn);
+  outline: 2px solid var(--forest);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -125,7 +127,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.site-name:hover { color: var(--acorn); }
+.site-name:hover { color: var(--forest); }
 
 .site-nav ul {
   display: flex;
@@ -145,12 +147,12 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .site-nav a[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--olive);
+  text-decoration-color: var(--forest);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
 }
 
-/* ---------- Home hero: headline + framed portrait ---------- */
+/* ---------- Home hero ---------- */
 
 .hero {
   display: grid;
@@ -200,37 +202,113 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 }
 .social-icon:hover { color: var(--link); }
 
-/* The portrait sits on an olive panel offset behind it. */
-.portrait {
-  position: relative;
-  margin: 0 1.25rem 1.25rem 0;
-  max-width: 26rem;
-}
-.portrait::before {
-  content: "";
-  position: absolute;
-  inset: 1.25rem -1.25rem -1.25rem 1.25rem;
-  background: var(--olive);
-  border-radius: 4px;
-}
-.portrait img {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 35%;
-  border-radius: 4px;
-  background: var(--olive-wash);
+@media (min-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
 }
 
-@media (min-width: 820px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 5rem);
-  }
-  .portrait { justify-self: end; width: 100%; }
+/* Terminal-style summary on the home page */
+.terminal {
+  --term-bg: #1f2123;
+  --term-text: #d0d3d4;
+  --term-dim: #97999b;      /* 5.7:1 on the terminal */
+  --term-green: #8fbf9c;    /* light forest, 7.8:1 on the terminal */
+  overflow: hidden;
+  background: var(--term-bg);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -18px rgba(20, 22, 24, 0.55);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--term-text);
 }
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: #2b2e31;
+}
+.terminal-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--river-stone);
+}
+.terminal-title {
+  flex: 1;
+  margin: 0 2.1rem 0 0;     /* balance the dots so the title is centered */
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--term-dim);
+}
+.terminal-body { padding: 1.1rem 1.25rem 1.35rem; }
+.terminal p { margin: 0; }
+.t-prompt { color: var(--term-green); font-weight: 600; }
+.t-out { margin: 0.15rem 0 0.9rem; }
+.t-list { display: grid; gap: 0.35rem; }
+.t-list div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.t-list dt { color: var(--term-dim); }
+.t-list dd { margin: 0; }
+.t-contact a {
+  color: var(--term-text);
+  text-decoration-color: var(--term-green);
+  text-underline-offset: 0.2em;
+}
+.t-contact a:hover,
+.t-contact a:focus-visible { color: var(--term-green); }
+.t-contact a:focus-visible { outline: 2px solid var(--term-green); outline-offset: 2px; }
+.t-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--term-text);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@media (max-width: 480px) {
+  .terminal { font-size: 0.8125rem; }
+  .terminal-body { padding: 1rem; }
+  .t-list div { grid-template-columns: 1fr; gap: 0; }
+  .t-list div + div { margin-top: 0.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-caret { animation: none; }
+}
+/* while the terminal "types", lines not reached yet keep their space */
+.t-wait { visibility: hidden; }
+
+/* Home page animations (js/home.js). Only apply when the script has
+   added .animate to <html>, so the page reads fine without JavaScript. */
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.05em;
+  background: var(--forest);
+  animation: caret-blink 1s steps(1) infinite;
+}
+.caret-done { animation: none; opacity: 0; transition: opacity 0.4s; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+.animate .hero-after,
+.animate .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate .hero.typed .hero-after { opacity: 1; transform: none; }
+.animate .hero.typed .hero-links { transition-delay: 0.15s; }
+.animate .reveal.is-visible { opacity: 1; transform: none; }
+.animate .section-body .reveal.is-visible:nth-child(2) { transition-delay: 0.1s; }
+.animate .section-body .reveal.is-visible:nth-child(3) { transition-delay: 0.2s; }
 
 /* ---------- Page intro (inner pages) ---------- */
 
@@ -265,7 +343,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .section > h2 {
   font-size: var(--step-1);
   letter-spacing: -0.01em;
-  color: var(--acorn);
+  color: var(--forest);
 }
 
 .section-body { max-width: var(--measure); }
@@ -304,7 +382,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   padding-left: 1.125rem;
 }
 .entry li + li { margin-top: 0.5rem; }
-.entry li::marker { color: var(--olive); }
+.entry li::marker { color: var(--forest); }
 
 .entry p:last-child { margin-bottom: 0; }
 
@@ -318,11 +396,11 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   display: inline-block;
   margin-left: 0.5rem;
   padding: 0.0625rem 0.5rem;
-  background: var(--terracotta);
+  background: var(--pebble);
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 500;
-  color: #3a2a22;
+  color: var(--ink);
   vertical-align: 0.2em;
   letter-spacing: 0;
 }
@@ -383,7 +461,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .project-link:hover h2,
 .project-link:focus-visible h2 {
   color: var(--link);
-  text-decoration-color: var(--terracotta);
+  text-decoration-color: var(--river-stone);
 }
 
 .project-summary {
@@ -441,8 +519,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   gap: 1.25rem 2rem;
   margin: 2rem 0 0;
   padding: 1.25rem 1.5rem;
-  background: var(--olive-wash);
-  border-top: 3px solid var(--olive);
+  background: var(--panel);
+  border-top: 3px solid var(--forest);
   border-radius: 0 0 4px 4px;
 }
 .facts dt {
@@ -457,7 +535,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   padding-left: 1.125rem;
 }
 .prose li + li { margin-top: 0.5rem; }
-.prose li::marker { color: var(--olive); }
+.prose li::marker { color: var(--forest); }
 
 /* ---------- Walkthrough (project pages) ----------
    Rows of text + screenshot. Markup:
@@ -506,7 +584,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--acorn);
+  color: var(--forest);
 }
 .walk-tag--before,
 .walk-tag--after {
@@ -530,7 +608,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   transition: border-color 0.15s;
 }
 .walk-card:hover,
-.walk-card:focus-visible { border-color: var(--acorn); }
+.walk-card:focus-visible { border-color: var(--forest); }
 .walk-card img {
   display: block;
   width: 100%;
@@ -548,11 +626,11 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 6px;
-  color: var(--acorn);
+  color: var(--forest);
 }
 .walk-expand svg { width: 1rem; height: 1rem; }
 .walk-card:hover .walk-expand,
-.walk-card:focus-visible .walk-expand { border-color: var(--acorn); }
+.walk-card:focus-visible .walk-expand { border-color: var(--forest); }
 
 .walk-note {
   margin: 0;
@@ -589,7 +667,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   display: grid;
   place-items: center;
 }
-.lightbox::backdrop { background: rgba(30, 20, 15, 0.88); }
+.lightbox::backdrop { background: rgba(20, 22, 24, 0.9); }
 .lightbox img {
   display: block;
   max-width: 100%;
@@ -613,7 +691,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   cursor: pointer;
 }
 .lightbox-close:hover,
-.lightbox-close:focus-visible { background: var(--paper); outline: 2px solid var(--terracotta); }
+.lightbox-close:focus-visible { background: var(--paper); outline: 2px solid var(--forest); }
 
 /* the hidden attribute must win over .section's display: grid */
 [hidden] { display: none !important; }
@@ -654,7 +732,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   font-weight: 500;
   text-decoration: none;
 }
-.download:hover { background: var(--acorn); color: var(--paper); }
+.download:hover { background: var(--forest); color: var(--paper); }
 
 /* ---------- Blog ---------- */
 
@@ -723,8 +801,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .site-footer {
   margin-top: clamp(2rem, 6vw, 4rem);
   padding: clamp(2.5rem, 6vw, 4rem) 0 3rem;
-  background: var(--olive-wash);
-  border-top: 3px solid var(--olive);
+  background: var(--panel);
+  border-top: 3px solid var(--forest);
 }
 
 .site-footer h2 {

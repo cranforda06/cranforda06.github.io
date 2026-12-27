@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,8 +30,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <h1 id="hero-title">Hi, I’m Alex</h1>
-        <p class="lede">An Information Systems student at Virginia Commonwealth University in Richmond. I graduate in December 2027.</p>
-        <ul class="hero-links">
+        <p class="lede hero-after">An Information Systems student at Virginia Commonwealth University in Richmond. I graduate in December 2027.</p>
+        <ul class="hero-links hero-after">
           <li>
             <a class="social-icon" href="https://www.linkedin.com/in/alexander-cranford" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
@@ -44,17 +44,42 @@
           </li>
         </ul>
       </div>
-      <figure class="portrait">
-        <img src="images/alex.jpg" width="1200" height="1500" alt="Alex Cranford smiling, wearing a navy blazer and white shirt, in a building lobby.">
-      </figure>
+
+      <!-- Terminal-style summary. Everything except the contact links is
+           hidden from screen readers, because the same facts are in
+           "About me" below. -->
+      <div class="terminal">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+          <p class="terminal-title">alex — zsh</p>
+        </div>
+        <div class="terminal-body">
+          <p class="t-line" aria-hidden="true"><span class="t-prompt">~ $</span> <span class="t-cmd">whoami</span></p>
+          <p class="t-out" aria-hidden="true">Alex Cranford</p>
+          <p class="t-line" aria-hidden="true"><span class="t-prompt">~ $</span> <span class="t-cmd">cat now.txt</span></p>
+          <dl class="t-out t-list" aria-hidden="true">
+            <div><dt>studying</dt><dd>Information Systems, VCU (Dec 2027)</dd></div>
+            <div><dt>researching</dt><dd>Nutrition app for LEP patients</dd></div>
+            <div><dt>working</dt><dd>Production Manager, B&amp;A Metal Graphics</dd></div>
+            <div><dt>leading</dt><dd>Membership Chair, VCU Information Systems Organization</dd></div>
+          </dl>
+          <p class="t-line" aria-hidden="true"><span class="t-prompt">~ $</span> <span class="t-cmd">cat contact.txt</span></p>
+          <dl class="t-out t-list t-contact" aria-label="Contact">
+            <div><dt>email</dt><dd><a href="mailto:alexcran1234@gmail.com">alexcran1234@gmail.com</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/alexander-cranford" target="_blank" rel="noopener noreferrer">in/alexander-cranford</a></dd></div>
+            <div><dt>github</dt><dd><a href="https://github.com/cranforda06" target="_blank" rel="noopener noreferrer">github.com/cranforda06</a></dd></div>
+          </dl>
+          <p class="t-line t-last" aria-hidden="true"><span class="t-prompt">~ $</span> <span class="t-caret"></span></p>
+        </div>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
+      <h2 id="about-title" class="reveal">About me</h2>
       <div class="section-body">
-        <p>I’m from Ashburn, Virginia, and study Information Systems at Virginia Commonwealth University in Richmond, with an expected graduation in December 2027. My coursework focuses on systems analysis and design, databases, data analytics, and how information systems connect the different parts of a business.</p>
-        <p>Outside the classroom, I’m an undergraduate researcher in VCU’s Isosceles VIP Research Lab for Healthcare IT Development, where I’m helping build a nutrition app for patients at the VCU clinic with Limited English Proficiency (LEP). I also serve as Membership Chair of VCU’s Information Systems Organization.</p>
-        <p>Professionally, I’m the Production Manager at B&amp;A Metal Graphics, a custom awards and promotional products company. I manage production for more than 50 orders a week, most of them contracts with government agencies.</p>
+        <p class="reveal">I’m from Ashburn, Virginia, and study Information Systems at Virginia Commonwealth University in Richmond, with an expected graduation in December 2027. My coursework focuses on systems analysis and design, databases, data analytics, and how information systems connect the different parts of a business.</p>
+        <p class="reveal">Outside the classroom, I’m an undergraduate researcher in VCU’s Isosceles VIP Research Lab for Healthcare IT Development, where I’m helping build a nutrition app for patients at the VCU clinic with Limited English Proficiency (LEP). I also serve as Membership Chair of VCU’s Information Systems Organization.</p>
+        <p class="reveal">Professionally, I’m the Production Manager at B&amp;A Metal Graphics, a custom awards and promotional products company. I manage production for more than 50 orders a week, most of them contracts with government agencies.</p>
       </div>
     </section>
   </main>
@@ -70,5 +95,6 @@
       <p class="fine-print">© 2026 Alex Cranford</p>
     </div>
   </footer>
+  <script src="js/home.js?v=2" defer></script>
 </body>
 </html>

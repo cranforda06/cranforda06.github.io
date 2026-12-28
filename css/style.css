@@ -226,11 +226,13 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 }
 
 /* Terminal-style summary on the home page */
-.terminal {
+.terminal-slot {
   --term-bg: #1f2123;
   --term-text: #d0d3d4;
   --term-dim: #97999b;      /* 5.7:1 on the terminal */
   --term-green: #8fbf9c;    /* light forest, 7.8:1 on the terminal */
+}
+.terminal {
   overflow: hidden;
   background: var(--term-bg);
   border-radius: 10px;
@@ -248,11 +250,42 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   background: #2b2e31;
 }
 .terminal-dot {
-  width: 0.7rem;
-  height: 0.7rem;
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: var(--river-stone);
+  color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
 }
+/* the usual window colors: red close, yellow minimize, green full screen */
+.terminal-close { background: #ff5f57; }
+.terminal-min { background: #febc2e; }
+.terminal-max { background: #28c840; }
+/* bigger invisible tap area around each small dot */
+.terminal-dot::before {
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+}
+/* the dot's symbol shows when you hover the bar, as on a Mac */
+.terminal-dot::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 0.625rem/1 var(--sans);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.terminal-close::after { content: "×"; font-size: 0.75rem; }
+.terminal-min::after { content: "−"; }
+.terminal-max::after { content: "+"; }
+.terminal-bar:hover .terminal-dot::after,
+.terminal-dot:focus-visible::after { opacity: 1; }
+.terminal-dot:focus-visible { outline: 2px solid var(--term-green); outline-offset: 2px; }
 .terminal-title {
   flex: 1;
   margin: 0 2.1rem 0 0;     /* balance the dots so the title is centered */
@@ -288,6 +321,52 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
   background: var(--term-text);
   animation: caret-blink 1s steps(1) infinite;
 }
+/* minimized: only the title bar shows; click the bar to open it again */
+.terminal.is-min .terminal-body { display: none; }
+.terminal.is-min .terminal-bar { cursor: pointer; }
+
+/* full screen: the window fills most of the screen over a dark backdrop */
+.terminal.is-max {
+  position: fixed;
+  inset: clamp(0.75rem, 5vh, 3rem) clamp(0.75rem, 6vw, 5rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+}
+.terminal.is-max .terminal-body {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.terminal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgba(20, 22, 24, 0.75);
+}
+body.terminal-open-max { overflow: hidden; }
+
+/* closed: a small button takes its place to bring it back */
+.terminal-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--term-bg);
+  color: var(--term-text);
+  font: 0.875rem/1.4 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -18px rgba(20, 22, 24, 0.55);
+}
+.terminal-reopen[hidden] { display: none; }
+.terminal-reopen:hover { color: #fff; }
+.terminal-reopen:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.terminal-reopen .t-prompt { color: var(--term-green); font-weight: 600; }
+
 @media (max-width: 480px) {
   .terminal { font-size: 0.8125rem; }
   .terminal-body { padding: 1rem; }

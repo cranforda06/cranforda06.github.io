@@ -1,5 +1,5 @@
 // Home page animations:
-// 1. "Hi, I'm Alex" types out letter by letter.
+// 1. "Hi, I'm Alexander" types out letter by letter.
 // 2. The terminal on the right then types its commands and prints the output.
 // (Fading in the About me text on scroll is handled by reveal.js.)
 // The full text is always in the HTML, so search engines and screen readers

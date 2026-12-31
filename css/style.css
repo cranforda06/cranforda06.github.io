@@ -3,7 +3,7 @@
    Palette: concrete greys (Pale Silver Grey, Smoke Cloud, Soft Pebble Dust,
    River Stone, Weathered Iron Grey) with a dark forest green accent.
    Body text is a near-black charcoal so it stays easy to read on grey.
-   Type: Schibsted Grotesk everywhere; Newsreader for blog post bodies.
+   Type: Schibsted Grotesk everywhere.
    ========================================================================== */
 
 :root {
@@ -28,7 +28,6 @@
   --after: var(--forest);  /* walkthrough "After" label */
 
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
@@ -472,79 +471,6 @@ body.terminal-open-max { overflow: hidden; }
   }
 }
 
-/* ---------- Entries (resume, now, projects) ---------- */
-
-.entries {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.entry + .entry { margin-top: 2rem; }
-
-.entry h3 {
-  font-size: var(--step-1);
-  letter-spacing: -0.01em;
-}
-
-.entry-meta {
-  margin: 0.25rem 0 0.75rem;
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-
-.entry ul {
-  margin: 0;
-  padding-left: 1.125rem;
-}
-.entry li + li { margin-top: 0.5rem; }
-.entry li::marker { color: var(--forest); }
-
-.entry p:last-child { margin-bottom: 0; }
-
-.tools {
-  margin: 0.875rem 0 0;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-
-.status {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.0625rem 0.5rem;
-  background: var(--pebble);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink);
-  vertical-align: 0.2em;
-  letter-spacing: 0;
-}
-
-/* project entries get more room */
-.project + .project {
-  margin-top: 0;
-  padding-top: clamp(2rem, 5vw, 3rem);
-}
-
-.project dl {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.25rem 1.5rem;
-  margin: 1rem 0 0;
-}
-.project dt {
-  font-weight: 500;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.project dd { margin: 0 0 0.75rem; }
-
-@media (min-width: 620px) {
-  .project dl { grid-template-columns: 7rem minmax(0, 1fr); }
-  .project dd { margin-bottom: 0.5rem; }
-}
-
 /* ---------- Project list (projects.html) ---------- */
 
 .project-list {
@@ -619,7 +545,6 @@ body.terminal-open-max { overflow: hidden; }
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
-.project-intro h1 .status { vertical-align: 0.6em; }
 
 .project-intro .lede {
   margin-top: 1.25rem;
@@ -811,106 +736,6 @@ body.terminal-open-max { overflow: hidden; }
 
 /* the hidden attribute must win over .section's display: grid */
 [hidden] { display: none !important; }
-
-.next-project {
-  display: grid;
-  gap: 0.25rem;
-  padding: clamp(2rem, 5vw, 3rem) 0;
-  border-top: 1px solid var(--rule);
-}
-.next-project p {
-  margin: 0;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.next-project a {
-  font-size: var(--step-2);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-/* ---------- Simple definition list (skills) ---------- */
-
-.pairs { margin: 0; }
-.pairs dt { font-weight: 700; }
-.pairs dd { margin: 0.125rem 0 1.125rem; color: var(--muted); }
-.pairs dd:last-child { margin-bottom: 0; }
-
-/* ---------- Resume download ---------- */
-
-.download {
-  display: inline-block;
-  margin-top: 1.25rem;
-  padding: 0.625rem 1.125rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 4px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.download:hover { background: var(--forest); color: var(--paper); }
-
-/* ---------- Blog ---------- */
-
-.post-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.post-list li + li { margin-top: 1.75rem; }
-.post-list a {
-  color: var(--ink);
-  font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-.post-list a:hover { color: var(--link); text-decoration: underline; }
-.post-list time {
-  display: block;
-  margin-top: 0.125rem;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.post-list p { margin: 0.375rem 0 0; color: var(--muted); }
-
-.post {
-  max-width: 38rem;
-  padding-bottom: clamp(3rem, 8vw, 5rem);
-}
-
-.post-header {
-  padding-top: clamp(2rem, 7vw, 4.5rem);
-  padding-bottom: 2rem;
-}
-.post-header h1 {
-  font-size: var(--step-3);
-  letter-spacing: -0.025em;
-}
-.post-header time {
-  display: block;
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-
-.post-body {
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.7;
-}
-.post-body h2 {
-  margin: 2.25rem 0 0.75rem;
-  font-family: var(--sans);
-  font-size: var(--step-1);
-}
-.post-body ul, .post-body ol { padding-left: 1.25rem; }
-
-.back-link {
-  display: inline-block;
-  margin-top: 1rem;
-  font-size: var(--step--1);
-}
 
 /* ---------- Footer ---------- */
 

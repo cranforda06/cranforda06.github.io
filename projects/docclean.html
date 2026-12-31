@@ -29,10 +29,9 @@
 
     <div class="project-intro">
       <h1 class="reveal">DocClean</h1>
-      <p class="lede reveal">From monthly fuel reports to Maryland tax forms.</p>
       <dl class="facts reveal">
-        <div><dt>Client</dt><dd>Fuel logistics company</dd></div>
-        <div><dt>Role</dt><dd>Requirements, design, development, testing</dd></div>
+        <div><dt>Client</dt><dd>Standard Petroleum Logistics</dd></div>
+        <div><dt>Role</dt><dd>Requirements gathering, design, development, and testing</dd></div>
         <div><dt>Built with</dt><dd>Python, Flask, Claude Code</dd></div>
       </dl>
     </div>
@@ -40,21 +39,21 @@
     <section class="section reveal" aria-labelledby="problem-title">
       <h2 id="problem-title">Problem</h2>
       <div class="section-body prose">
-        <p>Monthly distributor reports did not match the format of Maryland’s motor fuel tax forms. Reformatting them took several days.</p>
+        <p>Monthly distributor reports were cluttered and difficult to work with. Staff needed the data in a cleaner, more organized format for Maryland’s motor fuel tax filings, and preparing it took several days.</p>
       </div>
     </section>
 
     <section class="section reveal" aria-labelledby="solution-title">
       <h2 id="solution-title">Solution</h2>
       <div class="section-body prose">
-        <p>A web app that converts each report into a completed Form 768 (receipts) or Form 769 (disbursements). Requirements came directly from the staff who file the forms. An AI agent was considered first, but the app was built on set rules so it doesn’t send business data to an outside AI service.</p>
+        <p>DocClean is a web application that converts each report into a completed Form 768 (receipts) or Form 769 (disbursements). Requirements were gathered directly from the staff who prepare the filings. An AI agent was evaluated first, but a rules-based design was chosen to keep confidential business data from being sent to an outside AI service.</p>
       </div>
     </section>
 
     <section class="section reveal" aria-labelledby="result-title">
       <h2 id="result-title">Result</h2>
       <div class="section-body prose">
-        <p>Preparation time dropped from several days to under two hours.</p>
+        <p>Reduced preparation time from several days to under two hours.</p>
       </div>
     </section>
 
@@ -64,7 +63,7 @@
         <div class="walk-text">
           <p class="walk-tag walk-tag--before">Before</p>
           <h3>Original report</h3>
-          <p>The distributor’s monthly report uses a different layout from Maryland’s tax form.</p>
+          <p>The distributor’s monthly report follows a different layout from the state’s tax form.</p>
         </div>
         <a class="walk-card" href="../images/docclean/report.png">
           <img src="../images/docclean/report.png" width="1825" height="906" loading="lazy" alt="A distributor's Multiple Schedule of Fuel Disbursements report for November 2026, listing deliveries by carrier, destination and customer, with subtotals for each customer and a 21,000.50-gallon total for Schedule 5.">
@@ -86,7 +85,7 @@
         <div class="walk-text">
           <p class="walk-tag">Step 02</p>
           <h3>Review the totals</h3>
-          <p>DocClean flags mismatches so the user can check them before generating the forms.</p>
+          <p>DocClean flags discrepancies for the user to resolve before the forms are generated.</p>
         </div>
         <a class="walk-card" href="../images/docclean/mismatch.png">
           <img src="../images/docclean/mismatch.png" width="2493" height="1588" loading="lazy" alt="The review screen showing three groups of transactions. One group is flagged Mismatch because its extracted total of 23,010.50 doesn’t match the report’s 22,830.50, and its rows are open for editing.">
@@ -97,14 +96,14 @@
         <div class="walk-text">
           <p class="walk-tag walk-tag--after">After</p>
           <h3>Form 769, ready for review</h3>
-          <p>The same data, filled in and totaled on the state’s form.</p>
+          <p>The same data, populated and totaled on the state form.</p>
         </div>
         <a class="walk-card" href="../images/docclean/form.png">
           <img src="../images/docclean/form.png" width="1870" height="1445" loading="lazy" alt="A completed Maryland Form 769 Schedule of Disbursements with company details, four delivery rows and a total of 21,000.50 billed gallons.">
           <span class="walk-expand" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg></span>
         </a>
       </div>
-      <p class="walk-note reveal">Screenshots use made-up data.</p>
+      <p class="walk-note reveal">Screenshots contain sample data only to protect client confidentiality.</p>
     </div>
   </main>
 
